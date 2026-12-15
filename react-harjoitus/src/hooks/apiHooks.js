@@ -1,8 +1,38 @@
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { fetchData } from "../utils/fetchData.js";
 
 const useMedia = () => {
   const [mediaArray, setMediaArray] = useState([]);
+
+  const deleteMedia = async (mediaId, token) => {
+    const fetchOptions = {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    return await fetchData(
+      `${import.meta.env.VITE_MEDIA_API}/media/${mediaId}`,
+      fetchOptions,
+    );
+  };
+
+  const modifyMedia = async (mediaId, mediaData, token) => {
+    const fetchOptions = {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(mediaData),
+    };
+
+    return await fetchData(
+      `${import.meta.env.VITE_MEDIA_API}/media/${mediaId}`,
+      fetchOptions,
+    );
+  };
 
   useEffect(() => {
     const getMedia = async () => {
@@ -31,7 +61,72 @@ const useMedia = () => {
     getMedia();
   }, []);
 
-  return { mediaArray };
+  return { mediaArray, deleteMedia, modifyMedia };
+};
+
+const useLike = () => {
+  const postLike = useCallback(
+    async (mediaId, token) => {
+      const fetchOptions = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ media_id: mediaId }),
+      };
+
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes`,
+        fetchOptions,
+      );
+    },
+    [],
+  );
+
+  const deleteLike = useCallback(
+    async (likeId, token) => {
+      const fetchOptions = {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes/${likeId}`,
+        fetchOptions,
+      );
+    },
+    [],
+  );
+
+  const getLikeCountByMediaId = useCallback(
+    async (mediaId) => {
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes/count/${mediaId}`,
+      );
+    },
+    [],
+  );
+
+  const getLikeByUser = useCallback(
+    async (mediaId, token) => {
+      const fetchOptions = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
+      return await fetchData(
+        `${import.meta.env.VITE_MEDIA_API}/likes/bymedia/user/${mediaId}`,
+        fetchOptions,
+      );
+    },
+    [],
+  );
+
+  return { postLike, deleteLike, getLikeCountByMediaId, getLikeByUser };
 };
 
 const useAuthentication = () => {
@@ -134,4 +229,4 @@ const useFile = () => {
   return { postFile, postMedia };
 };
 
-export { useMedia, useAuthentication, useUser, useFile };
+export { useMedia, useLike, useAuthentication, useUser, useFile };

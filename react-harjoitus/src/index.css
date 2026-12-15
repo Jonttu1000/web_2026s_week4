@@ -1,28 +1,23 @@
-.single-view {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(90%, 700px);
-  max-height: 85vh;
-  padding: 24px;
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  color: white;
-  color: #222;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-  overflow: auto;
-}
+@import "tailwindcss";
 
-.single-view img,
-.single-view video {
-  display: block;
-  max-width: 100%;
-  max-height: 60vh;
-  margin: 16px auto;
-  object-fit: contain;
-}
+@layer base {
+  :root {
+    @apply font-sans scheme-dark text-slate-200 bg-[#0b1220];
+  }
 
-.single-view butto {
-  padding: 8px 16px;
-  cursor: poiner;
+  body {
+    @apply m-0 min-h-screen;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-bold tracking-tight;
+  }
 }

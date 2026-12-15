@@ -1,40 +1,25 @@
-import { useState, useEffect } from "react";
-import { useUser } from "../hooks/apiHooks.js";
+import { useUserContext } from "../hooks/contextHooks.js";
 
 const Profile = () => {
-  const [user, setUser] = useState(null);
-
-  const { getUserByToken } = useUser();
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const token = localStorage.getItem("token");
-
-        if (!token) {
-          console.log("Token not found!");
-          return;
-        }
-
-        const userData = await getUserByToken(token);
-        console.log("User data: ", userData);
-        setUser(userData.user);
-      } catch (error) {
-        console.error("Failed to fetch user.");
-      }
-    };
-
-    fetchUser();
-  }, []);
+  const { user } = useUserContext();
 
   if (!user) {
     return <p>Loading user info...</p>;
   }
+
   return (
-    <div>
-      <h1>Profile Info</h1>
-      <p>Username: {user.username}</p>
-      <p>Email: {user.email}</p>
+    <div className="mx-auto max-w-lg rounded-xl border border-slate-700 bg-slate-800 p-6 shadow-lg">
+      <h1 className="mb-6 text-3xl font-bold">
+        Profile Info
+      </h1>
+
+      <p className="mb-3 text-slate-300">
+        Username: {user.username}
+      </p>
+
+      <p className="text-slate-300">
+        Email: {user.email}
+      </p>
     </div>
   );
 };

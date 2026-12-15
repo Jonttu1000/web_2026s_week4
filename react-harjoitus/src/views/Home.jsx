@@ -2,7 +2,7 @@ import MediaRow from "../components/MediaRow.jsx";
 import {useMedia} from "../hooks/apiHooks.js";
 
 const Home = () => {
-  const { mediaArray } = useMedia();
+  const { mediaArray, deleteMedia, modifyMedia } = useMedia();
 
   return (
     <>
@@ -17,11 +17,17 @@ const Home = () => {
             <th>Filesize</th>
             <th>Media Type</th>
             <th>Single View</th>
+            <th>Manage</th>
           </tr>
         </thead>
         <tbody>
           {mediaArray.map((item) => (
-            <MediaRow key={item.media_id} item={item} />
+            <MediaRow
+              key={item.media_id}
+              item={item}
+              onDelete={deleteMedia}
+              onModify={modifyMedia}
+            />
           ))}
         </tbody>
       </table>
